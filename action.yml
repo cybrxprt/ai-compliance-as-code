@@ -1,0 +1,55 @@
+name: "cybrxprt AI Compliance as Code"
+description: "Evaluate ai-system.yaml against ISO/IEC 42001, NIST AI RMF 1.0, and EU AI Act controls and export SARIF + evidence."
+author: "cybrxprt"
+branding:
+  icon: "check-circle"
+  color: "red"
+
+inputs:
+  manifest:
+    description: "Path to ai-system.yaml or JSON manifest"
+    required: false
+    default: "ai-system.yaml"
+  fail-below:
+    description: "Minimum passing percentage score (0-100)"
+    required: false
+    default: "80"
+  fail-on:
+    description: "Fail on control gaps at or above severity: critical, high, medium, none"
+    required: false
+    default: "critical"
+  sarif-file:
+    description: "Output SARIF 2.1.0 path"
+    required: false
+    default: "ai-compliance.sarif"
+  evidence-file:
+    description: "Output Markdown evidence pack path"
+    required: false
+    default: "ai-compliance-evidence.md"
+
+outputs:
+  score:
+    description: "Calculated readiness percentage (0-100)"
+    value: ${{ steps.eval.outputs.score }}
+  sarif-file:
+    description: "Generated SARIF file path"
+    value: ${{ inputs.sarif-file }}
+  evidence-file:
+    description: "Generated Markdown evidence pack path"
+    value: ${{ inputs.evidence-file }}
+
+runs:
+  using: "composite"
+  steps:
+    - name: Evaluate AI governance manifest
+      id: eval
+      shell: bash
+      run: |
+        set +e
+        node "${{ github.action_path }}/bin/ai-compliance.mjs" evidence "${{ inputs.manifest }}" --out "${{ inputs.evidence-file }}"
+        node "${{ github.action_path }}/bin/ai-compliance.mjs" check "${{ inputs.manifest }}" --format sarif --out "${{ inputs.sarif-file }}" --fail-below "${{ inputs.fail-below }}" --fail-on "${{ inputs.fail-on }}"
+        EXIT_CODE=$?
+        SCORE=$(node -e "const fs=require('fs');const j=require('child_process').execFileSync('node',['${{ github.action_path }}/bin/ai-compliance.mjs','check','${{ inputs.manifest }}','--format','json','--fail-on','none'],{encoding:'utf8'});console.log(JSON.parse(j).score);")
+        echo "score=${SCORE}" >> "$GITHUB_OUTPUT"
+        node "${{ github.action_path }}/bin/ai-compliance.mjs" check "${{ inputs.manifest }}" --format table --fail-below "${{ inputs.fail-below }}" --fail-on "${{ inputs.fail-on }}"
+        exit $EXIT_CODE

@@ -1,0 +1,34 @@
+system:
+  name: customer-support-rag
+  owner: platform-security@example.com
+  purpose: Grounded retrieval assistant over approved product documentation
+  risk_tier: limited
+
+governance:
+  impact_assessment_completed: true
+  acceptable_use_policy: true
+  user_ai_disclosure: true
+  review_cadence_days: 90
+
+models:
+  - provider: anthropic
+    model_id: claude-sonnet-4
+    zero_data_retention_or_no_training: true
+
+data:
+  uses_rag: true
+  provenance_documented: true
+  pii_classification: internal-redacted
+  rag_tenant_acl_enforced: true
+
+controls:
+  prompt_injection_guardrails: true
+  pii_output_dlp: true
+  least_privilege_tool_scopes: true
+  human_in_the_loop: true
+
+assurance:
+  red_team_tested: true
+  immutable_audit_logging: true
+  continuous_eval_monitoring: true
+  ir_kill_switch_tested: true

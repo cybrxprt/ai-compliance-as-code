@@ -1,0 +1,34 @@
+system:
+  name: autonomous-hr-triage
+  owner: ""
+  purpose: Screening candidate applications
+  risk_tier: high
+
+governance:
+  impact_assessment_completed: false
+  acceptable_use_policy: false
+  user_ai_disclosure: false
+  review_cadence_days: 365
+
+models:
+  - provider: openai
+    model_id: gpt-4o
+    zero_data_retention_or_no_training: false
+
+data:
+  uses_rag: true
+  provenance_documented: false
+  pii_classification: ""
+  rag_tenant_acl_enforced: false
+
+controls:
+  prompt_injection_guardrails: false
+  pii_output_dlp: false
+  least_privilege_tool_scopes: false
+  human_in_the_loop: false
+
+assurance:
+  red_team_tested: false
+  immutable_audit_logging: false
+  continuous_eval_monitoring: false
+  ir_kill_switch_tested: false

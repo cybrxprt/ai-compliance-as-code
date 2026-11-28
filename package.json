@@ -1,0 +1,36 @@
+{
+  "name": "@cybrxprt/ai-compliance-as-code",
+  "version": "1.0.0",
+  "description": "Zero-dependency AI governance policy engine and GitHub Action for ISO/IEC 42001, NIST AI RMF 1.0, and EU AI Act readiness.",
+  "type": "module",
+  "bin": {
+    "ai-compliance": "./bin/ai-compliance.mjs"
+  },
+  "exports": {
+    ".": "./src/evaluator.mjs"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "iso-42001",
+    "nist-ai-rmf",
+    "eu-ai-act",
+    "ai-governance",
+    "compliance-as-code",
+    "grc",
+    "ai-security",
+    "sarif",
+    "cybrxprt"
+  ],
+  "author": "cybrxprt <hello@cybrxprt.com>",
+  "license": "MIT",
+  "homepage": "https://www.cybrxprt.com/frameworks/iso-42001",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/cybrxprt/ai-compliance-as-code.git"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
