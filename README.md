@@ -11,9 +11,9 @@ Built by [cybrxprt](https://www.cybrxprt.com/frameworks/iso-42001) · Browse all
 Generate a starter manifest, validate readiness, and export an auditor-ready evidence pack:
 
 ```bash
-npx @cybrxprt/ai-compliance-as-code init
-npx @cybrxprt/ai-compliance-as-code check ai-system.yaml --fail-below 80 --fail-on critical
-npx @cybrxprt/ai-compliance-as-code evidence ai-system.yaml --out EVIDENCE.md
+npx -y github:cybrxprt/ai-compliance-as-code init
+npx -y github:cybrxprt/ai-compliance-as-code check ai-system.yaml --fail-below 80 --fail-on critical
+npx -y github:cybrxprt/ai-compliance-as-code evidence ai-system.yaml --out EVIDENCE.md
 ```
 
 Or run locally:
@@ -46,7 +46,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: cybrxprt/ai-compliance-as-code@main
+      - uses: cybrxprt/ai-compliance-as-code@v1.0.0
         with:
           manifest: "ai-system.yaml"
           fail-below: "80"
